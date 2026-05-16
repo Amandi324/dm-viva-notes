@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Marketing & Social Media - Viva Notes | By Rohit Deore</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb; 
+            --bg-paper: #fdfbf7;
+            --line-color: #e2e8f0;
+            --highlight: rgba(253, 224, 71, 0.7);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-paper);
+            background-image: linear-gradient(var(--line-color) 1px, transparent 1px);
+            background-size: 100% 2rem;
+            color: #1e293b;
+            line-height: 2rem;
+            padding-top: 1rem;
+        }
+
+        .handwritten { font-family: 'Caveat', cursive; }
+        .code-font { font-family: 'Fira Code', monospace; }
+
+        .highlighter {
+            background: linear-gradient(104deg, transparent 0%, var(--highlight) 2%, var(--highlight) 98%, transparent 100%);
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 8rem;
+            font-family: 'Caveat', cursive;
+            color: rgba(0, 0, 0, 0.03);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: -1;
+            user-select: none;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2.5rem;
+            border-left: 6px solid var(--primary);
+            padding: 1.5rem;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15), 0 10px 15px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.15rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: normal;
+            margin-bottom: 0.5rem;
+        }
+
+        .formula-box {
+            background: #f8fafc;
+            border: 2px solid #1e293b;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+            margin: 0.5rem 0;
+            color: #0f172a;
+        }
+
+        .flowchart-box {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .practical-number {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .tool-card-header {
+            padding: 1rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 100px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            transform: rotate(25deg);
+        }
+
+        .section-image {
+            width: 100%;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            margin: 0.75rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1.8rem;
+            height: 1.8rem;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        .viva-q-card {
+            background: #fefce8;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 0.6rem 0.8rem;
+            margin-bottom: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .viva-q-card:hover {
+            background: #fef9c3;
+        }
+
+        .viva-q-card .q-label {
+            display: inline-block;
+            background: #b45309;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            margin-right: 0.4rem;
+            text-transform: uppercase;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .comparison-table th {
+            padding: 0.6rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+        }
+
+        .comparison-table td {
+            padding: 0.5rem 0.6rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .comparison-table tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 12px;
+            left: -8px;
+            padding: 0.2rem 0.8rem 0.2rem 1rem;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: white;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .ribbon::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            border-top: 6px solid;
+            border-right: 6px solid transparent;
+        }
+
+        .pulse-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+
+        /* Print Specific Styles */
+        @media print {
+            body { background-image: none; background-color: white; padding-top: 0; line-height: 1.5rem; }
+            .watermark { color: rgba(0, 0, 0, 0.03); }
+            .topic-card { box-shadow: none; border: 1px solid #e2e8f0; border-left: 6px solid var(--primary); break-inside: avoid; margin-bottom: 1.5rem; }
+            .topic-card:hover { transform: none; box-shadow: none; }
+            .highlighter { background: transparent; font-weight: bold; border-bottom: 4px solid rgba(253, 224, 71, 1); }
+            pre { white-space: pre-wrap; }
+            .break-inside-avoid { break-inside: avoid; }
+            header { box-shadow: none; border: none; background: transparent; padding-top: 0;}
+            section { page-break-inside: auto; }
+            .tool-card:hover { transform: none; }
+        }
+    </style>
+</head>
+<body class="antialiased max-w-4xl mx-auto px-4 pb-20">
+
+    <!-- Watermarks -->
+    <div class="watermark" style="top: 10%;">Prepared by Rohit Deore</div>
+    <div class="watermark" style="top: 35%;">Prepared by Rohit Deore</div>
+    <div class="watermark" style="top: 65%;">Prepared by Rohit Deore</div>
+    <div class="watermark" style="top: 90%;">Prepared by Rohit Deore</div>
+
+    <!-- ==========================================
+         HEADER SECTION
+    =========================================== -->
+    <header class="text-center py-8 mb-8 bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm border border-gray-200 relative z-10 break-inside-avoid overflow-hidden">
+        <!-- Decorative gradient bar -->
+        <div style="position:absolute;top:0;left:0;right:0;height:5px;background:var(--gradient-1);"></div>
+        <div class="inline-block bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-bold tracking-widest mb-2 uppercase">SPPU 2024 Pattern | VSE-281-ITT</div>
+        <h1 class="text-4xl md:text-5xl handwritten font-bold text-slate-800 mb-2">
+            <span class="highlighter">Topper's Viva Notes</span> 🎯
+        </h1>
+        <h2 class="text-xl font-bold text-blue-600 uppercase tracking-wide">Digital Marketing & Social Media</h2>
+        <p class="text-slate-500 mt-2 font-semibold">"Ultimate print-ready practical viva cheat-sheet!"</p>
+        
+        <!-- Hero Image -->
+        <div class="mt-4 max-w-2xl mx-auto">
+            <img src="assets/images/hero-digital-marketing.png" alt="Digital Marketing Overview" class="section-image" style="border-color:#c7d2fe;">
+        </div>
+        
+        <div class="mt-2 flex justify-center">
+            <p class="handwritten text-xl text-indigo-600 mt-1">Prepared by Rohit Deore</p>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         TABLE OF CONTENTS
+    =========================================== -->
+    <section class="topic-card border-l-indigo-500 bg-gradient-to-br from-indigo-50 to-white break-inside-avoid">
+        <h2 class="text-2xl handwritten font-bold text-indigo-700 border-b-2 border-indigo-100 pb-2 mb-4">📑 Quick Navigation</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm font-bold">
+            <a href="#sec1" class="bg-blue-100 text-blue-800 px-3 py-2 rounded-lg hover:bg-blue-200 transition text-center">1. DM & 7Ps</a>
+            <a href="#sec2" class="bg-red-100 text-red-800 px-3 py-2 rounded-lg hover:bg-red-200 transition text-center">2. Analytics & KPIs</a>
+            <a href="#sec3" class="bg-green-100 text-green-800 px-3 py-2 rounded-lg hover:bg-green-200 transition text-center">3. DM Tools</a>
+            <a href="#sec4" class="bg-purple-100 text-purple-800 px-3 py-2 rounded-lg hover:bg-purple-200 transition text-center">4. Practical Viva</a>
+            <a href="#sec5" class="bg-teal-100 text-teal-800 px-3 py-2 rounded-lg hover:bg-teal-200 transition text-center">5. Practical 1: SEO</a>
+            <a href="#sec6" class="bg-yellow-100 text-yellow-800 px-3 py-2 rounded-lg hover:bg-yellow-200 transition text-center">6. Practical 3: Email</a>
+            <a href="#sec7" class="bg-pink-100 text-pink-800 px-3 py-2 rounded-lg hover:bg-pink-200 transition text-center">7. Practical 5: Influencer</a>
+            <a href="#sec8" class="bg-cyan-100 text-cyan-800 px-3 py-2 rounded-lg hover:bg-cyan-200 transition text-center">8. Practical 6: Canva YT</a>
+            <a href="#sec9" class="bg-orange-100 text-orange-800 px-3 py-2 rounded-lg hover:bg-orange-200 transition text-center">9. Practical 7: GA</a>
+            <a href="#sec10" class="bg-indigo-100 text-indigo-800 px-3 py-2 rounded-lg hover:bg-indigo-200 transition text-center">10. Practical 8: WP</a>
+            <a href="#sec11" class="bg-slate-800 text-yellow-300 px-3 py-2 rounded-lg hover:bg-slate-700 transition text-center">🎯 80 Viva Qs</a>
+            <a href="#sec12" class="bg-red-100 text-red-800 px-3 py-2 rounded-lg hover:bg-red-200 transition text-center">⚠️ Mistakes</a>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         1. INTRODUCTION TO DIGITAL MARKETING & 7Ps
+    =========================================== -->
+    <section id="sec1" class="topic-card border-l-blue-500">
+        <h2 class="text-3xl handwritten font-bold text-blue-700 border-b-2 border-blue-100 pb-2 mb-4">1. Intro to Digital Marketing & 7P's</h2>
+        
+        <!-- 7Ps Image -->
+        <div class="max-w-md mx-auto mb-4">
+            <img src="assets/images/7ps-marketing.png" alt="7Ps of Marketing Mix" class="section-image" style="border-color:#bfdbfe;">
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 break-inside-avoid">
+            <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 shadow-sm">
+                <span class="badge bg-blue-200 text-blue-800">✅ What & Why?</span>
+                <p class="text-sm leading-tight mt-1"><b>Definition:</b> Promoting products/services using digital channels (Search engines, social media, email, websites).</p>
+                <p class="text-sm leading-tight mt-2"><b>Importance:</b> High reach, precise targeting, real-time analytics, and higher ROI compared to traditional marketing.</p>
+                <p class="text-sm leading-tight mt-2"><b>Core Types:</b> SEO, SEM (PPC), SMM, Email Marketing, Content Marketing.</p>
+            </div>
+            
+            <div class="bg-white border border-gray-200 p-4 rounded-lg shadow-sm">
+                <h4 class="font-bold text-sm text-slate-700 uppercase mb-2 border-b pb-1">📌 The 7P's of Marketing</h4>
+                <ul class="list-disc pl-5 text-xs space-y-1 text-slate-700 mt-2 font-semibold">
+                    <li><span class="text-blue-600">Product:</span> What are you selling?</li>
+                    <li><span class="text-blue-600">Price:</span> Cost to the customer.</li>
+                    <li><span class="text-blue-600">Place:</span> Where is it sold? (Website/App).</li>
+                    <li><span class="text-blue-600">Promotion:</span> Ads, SEO, Social Media.</li>
+                    <li><span class="text-blue-600">People:</span> Customer service, influencers.</li>
+                    <li><span class="text-blue-600">Process:</span> User journey, checkout flow.</li>
+                    <li><span class="text-blue-600">Physical Evidence:</span> Reviews, testimonials, UI design.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bg-amber-50 p-3 rounded-lg border-l-4 border-amber-400 mb-4 break-inside-avoid shadow-sm flex items-start gap-2">
+            <span class="text-xl">🧠</span>
+            <div>
+                <b class="text-amber-800 text-sm">MEMORY TRICK: 7P's</b>
+                <p class="text-xs text-slate-700">"4 Standard P's (Product, Price, Place, Promotion) + 3 Service P's (People, Process, Physical Evidence)".</p>
+            </div>
+        </div>
+
+        <div class="bg-gray-100 p-3 rounded-lg shadow-sm break-inside-avoid">
+            <h3 class="font-bold text-slate-800 border-b pb-1 mb-2">💡 VIVA TIP: How to answer "SEO vs SEM"</h3>
+            <p class="text-sm text-slate-700">Always say: "SEO is <b class="text-green-600">Organic and Free</b>, but takes time. SEM is <b class="text-red-600">Paid and Instant</b> (like Google Ads)."</p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. ANALYTICS, KPIs & GOOGLE ANALYTICS
+    =========================================== -->
+    <section id="sec2" class="topic-card border-l-red-500">
+        <h2 class="text-3xl handwritten font-bold text-red-700 border-b-2 border-red-100 pb-2 mb-4">2. Social Media Analytics & KPIs</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 break-inside-avoid">
+            <div class="bg-white border border-gray-200 p-4 rounded-lg shadow-sm">
+                <h4 class="font-bold text-sm text-slate-700 uppercase mb-2 border-b pb-1">📌 Social Media Analytics & Listening</h4>
+                <p class="text-xs text-slate-600 mb-2"><b>Analytics:</b> Measuring campaign performance using data (Dashboards, Reports).</p>
+                <p class="text-xs text-slate-600 mb-2"><b>Listening:</b> Tracking online conversations and brand mentions to understand customer sentiment (What people feel about the brand).</p>
+            </div>
+            
+            <div class="bg-red-50 p-4 rounded-lg border border-red-200 shadow-sm">
+                <h4 class="font-bold text-sm text-red-800 uppercase mb-2 border-b border-red-200 pb-1">📌 Essential KPIs (Key Performance Indicators)</h4>
+                <ul class="list-disc pl-5 text-xs space-y-1 text-slate-700 font-semibold">
+                    <li><b>Reach:</b> Number of UNIQUE people who saw the ad.</li>
+                    <li><b>Impressions:</b> TOTAL number of times the ad was displayed (even to the same person).</li>
+                    <li><b>Engagement:</b> Likes, comments, shares, saves.</li>
+                    <li><b>Conversion Rate:</b> % of visitors who completed the desired goal (buying, signing up).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bg-gray-100 p-4 rounded-lg shadow-sm mb-4 break-inside-avoid">
+            <h3 class="font-bold text-slate-800 border-b pb-1 mb-2">📌 Core Google Analytics Metrics (Must Know Formulas)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="formula-box text-blue-700 text-sm">
+                    <b>CTR (Click Through Rate)</b><br>
+                    <span class="text-black font-normal">(Total Clicks / Total Impressions) × 100</span>
+                </div>
+                <div class="formula-box text-red-700 text-sm">
+                    <b>Bounce Rate</b><br>
+                    <span class="text-black font-normal">(Single-Page Sessions / Total Sessions) × 100</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                <div class="formula-box text-green-700 text-sm">
+                    <b>Conversion Rate</b><br>
+                    <span class="text-black font-normal">(Conversions / Total Visitors) × 100</span>
+                </div>
+                <div class="formula-box text-purple-700 text-sm">
+                    <b>ROI</b><br>
+                    <span class="text-black font-normal">[(Profit - Cost) / Cost] × 100</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-amber-50 p-3 rounded-lg border-l-4 border-amber-400 mb-4 break-inside-avoid shadow-sm grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex items-start gap-2">
+                <span class="text-xl">🧠</span>
+                <div>
+                    <b class="text-amber-800 text-sm">MEMORY TRICK: CTR</b>
+                    <p class="text-xs text-slate-700">Think <b>"Click To Reach"</b>. It shows how effective your ad is at getting people to click.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-2">
+                <span class="text-xl">🧠</span>
+                <div>
+                    <b class="text-amber-800 text-sm">MEMORY TRICK: Bounce Rate</b>
+                    <p class="text-xs text-slate-700">Think <b>"I came, I saw, I Bounced!"</b>. User visits only ONE page and leaves without clicking anything else.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. DM TOOLS WORKFLOW (VIVA FOCUSED)
+    =========================================== -->
+    <section id="sec3" class="topic-card border-l-green-500 bg-gray-50">
+        <h2 class="text-3xl handwritten font-bold text-gray-700 border-b-2 border-gray-200 pb-2 mb-4">3. DM Tools: Practical Viva Workflows</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 break-inside-avoid mb-4">
+            <!-- Mailchimp -->
+            <div class="tool-card border-t-4 border-yellow-500">
+                <div class="tool-card-header" style="background: linear-gradient(135deg, #ffe01b, #f5a623);">
+                    <h3 class="font-bold text-slate-800 text-lg">📧 Mailchimp</h3>
+                    <p class="text-xs text-slate-700">Email Marketing Platform</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-xs text-slate-600 mb-2"><b>Usage:</b> Sending bulk emails, newsletters, and automating campaigns.</p>
+                    <b class="text-xs text-slate-800">Practical Workflow:</b>
+                    <ol class="step-list text-xs text-slate-700 space-y-2 mt-2">
+                        <li>Create an <b>Audience/List</b> (Import CSV of contacts).</li>
+                        <li>Create a <b>Campaign</b> (Regular email).</li>
+                        <li>Design using drag-and-drop <b>Templates</b>.</li>
+                        <li>Schedule or Send. Track <b>Open Rate</b> & <b>CTR</b>.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Hootsuite -->
+            <div class="tool-card border-t-4 border-black">
+                <div class="tool-card-header" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+                    <h3 class="font-bold text-white text-lg">🦉 Hootsuite</h3>
+                    <p class="text-xs text-gray-300">Social Media Management</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-xs text-slate-600 mb-2"><b>Usage:</b> Managing multiple social accounts from one dashboard.</p>
+                    <b class="text-xs text-slate-800">Practical Workflow:</b>
+                    <ol class="step-list text-xs text-slate-700 space-y-2 mt-2">
+                        <li>Connect social networks (FB, Insta, LinkedIn).</li>
+                        <li>Create <b>Streams</b> to monitor hashtags/mentions (Listening).</li>
+                        <li>Use <b>Planner</b> to schedule a post for a future date.</li>
+                        <li>View <b>Analytics</b> for cross-platform performance.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- WordPress -->
+            <div class="tool-card border-t-4 border-blue-600">
+                <div class="tool-card-header" style="background: linear-gradient(135deg, #21759b, #0073aa);">
+                    <h3 class="font-bold text-white text-lg">🌐 WordPress</h3>
+                    <p class="text-xs text-blue-200">Website CMS</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-xs text-slate-600 mb-2"><b>Usage:</b> CMS to build websites without coding.</p>
+                    <b class="text-xs text-slate-800">Practical Workflow:</b>
+                    <ol class="step-list text-xs text-slate-700 space-y-2 mt-2">
+                        <li>Install WP. Choose a <b>Theme</b> (e.g., Astra).</li>
+                        <li>Install <b>Plugins</b> (Yoast for SEO, WooCommerce for shop).</li>
+                        <li>Use <b>Elementor</b> (Page builder) to drag-and-drop design.</li>
+                        <li>Publish Pages and Posts.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Canva -->
+            <div class="tool-card border-t-4 border-cyan-400">
+                <div class="tool-card-header" style="background: linear-gradient(135deg, #00c4cc, #7b2ff7);">
+                    <h3 class="font-bold text-white text-lg">🎨 Canva</h3>
+                    <p class="text-xs text-cyan-100">Branding & Design</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-xs text-slate-600 mb-2"><b>Usage:</b> Graphic design for social media posts, logos, thumbnails.</p>
+                    <b class="text-xs text-slate-800">Practical Workflow:</b>
+                    <ol class="step-list text-xs text-slate-700 space-y-2 mt-2">
+                        <li>Select canvas size (e.g., Instagram Square 1080x1080).</li>
+                        <li>Apply a <b>Template</b> or start blank.</li>
+                        <li>Use <b>Brand Kit</b> (consistent logo, fonts, hex colors).</li>
+                        <li>Export as PNG/JPG/MP4.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. PRACTICAL ASSIGNMENTS & IMPLEMENTATION
+    =========================================== -->
+    <section id="sec4" class="topic-card border-l-purple-500">
+        <h2 class="text-3xl handwritten font-bold text-purple-700 border-b-2 border-purple-100 pb-2 mb-4">4. Practical Implementation Viva</h2>
+        
+        <!-- Marketing Funnel Image -->
+        <div class="max-w-md mx-auto mb-4">
+            <img src="assets/images/marketing-funnel.png" alt="Marketing Funnel - AIDA Model" class="section-image" style="border-color:#ddd6fe;">
+        </div>
+
+        <div class="bg-purple-50 p-4 rounded-lg border border-purple-200 shadow-sm break-inside-avoid mb-4">
+            <h4 class="font-bold text-sm text-purple-900 uppercase mb-2 border-b border-purple-300 pb-1">🎯 Examiner "How did you do it?" Questions</h4>
+            <div class="space-y-3">
+                <div>
+                    <b class="text-sm text-slate-800">Q. How did you do SEO Optimization for your practical?</b><br>
+                    <p class="text-xs text-slate-700">"I did Keyword Research using Google Keyword Planner. Then, I applied On-Page SEO by adding the primary keyword in the Title tag, Meta description, H1 heading, and image alt text."</p>
+                </div>
+                <div>
+                    <b class="text-sm text-slate-800">Q. How did you create a Content Calendar?</b><br>
+                    <p class="text-xs text-slate-700">"I used an Excel sheet/Google Sheets to map out the Date, Time, Social Platform, Content Topic, Caption, and Image Link for 30 days to maintain consistent posting."</p>
+                </div>
+                <div>
+                    <b class="text-sm text-slate-800">Q. How do you track an event in Google Analytics?</b><br>
+                    <p class="text-xs text-slate-700">"I set up Event Tracking to track specific user actions, like clicking a 'Download PDF' button or watching a video, which standard pageview metrics don't capture."</p>
+                </div>
+                <div>
+                    <b class="text-sm text-slate-800">Q. How did you execute an Influencer Marketing campaign?</b><br>
+                    <p class="text-xs text-slate-700">"We identified micro-influencers in our niche, reached out via email with a collaboration pitch, provided them with a unique promo code, and tracked the sales using that code."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. PRACTICAL 1: KEYWORD RESEARCH & SEO (SEMrush)
+    =========================================== -->
+    <section id="sec5" class="topic-card border-l-teal-500" style="border-left-color: #0d9488;">
+        <div class="practical-number" style="background: linear-gradient(135deg, #0d9488, #14b8a6);">1</div>
+        <h2 class="text-3xl handwritten font-bold text-teal-700 border-b-2 border-teal-100 pb-2 mb-4">Practical 1: Keyword Research & SEO Optimization</h2>
+        <span class="badge bg-teal-200 text-teal-800">Tools: SEMrush + Microsoft Excel</span>
+        
+        <!-- SEO Image -->
+        <div class="max-w-lg mx-auto mb-4">
+            <img src="assets/images/seo-keyword-research.png" alt="Keyword Research & SEO Process" class="section-image" style="border-color:#99f6e4;">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 break-inside-avoid">
+            <!-- SEMrush Overview -->
+            <div class="bg-teal-50 p-4 rounded-lg border border-teal-200 shadow-sm">
+                <h4 class="font-bold text-sm text-teal-900 uppercase mb-2 border-b border-teal-200 pb-1">🔍 What is SEMrush?</h4>
+                <p class="text-xs text-slate-700 mb-2"><b>SEMrush</b> is an all-in-one SEO and digital marketing tool used for keyword research, competitor analysis, site audits, and tracking search rankings. It provides data on search volume, keyword difficulty, CPC (Cost Per Click), and trends.</p>
+                <p class="text-xs text-slate-700"><b>Why SEMrush over free tools?</b> It gives accurate search volume data, competitive gap analysis, and tracks your domain's position on SERPs over time.</p>
+            </div>
+
+            <!-- Step-by-step Practical -->
+            <div class="bg-white border border-gray-200 p-4 rounded-lg shadow-sm">
+                <h4 class="font-bold text-sm text-slate-700 uppercase mb-2 border-b pb-1">📋 Step-by-Step Practical Workflow</h4>
+                <ol class="step-list text-xs text-slate-700 space-y-2">
+                    <li>Open <b>SEMrush</b> → Go to <b>Keyword Magic Tool</b>.</li>
+                    <li>Enter a seed keyword (e.g., "organic skincare").</li>
+                    <li>Filter by <b>Search Volume > 1000</b> & <b>Keyword Difficulty < 60</b>.</li>
+                    <li>Export the keyword list as <b>CSV</b> for Excel analysis.</li>
+                    <li>In <b>Excel</b>, sort keywords by Volume (High to Low) and group by intent (Informational, Transactional, Navigational).</li>
+                    <li>Propose <b>On-Page SEO</b>: Add keywords to Title, H1, Meta Description, Alt Text.</li>
+                    <li>Propose <b>Off-Page SEO</b>: Guest posting, backlink outreach, social bookmarking.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- SEMrush Key Metrics Table -->
+        <div class="bg-gray-100 p-3 rounded-lg shadow-sm mb-4 break-inside-avoid">
+            <h4 class="font-bold text-sm text-slate-800 border-b pb-1 mb-2">📊 SEMrush Key Metrics to Know</h4>
+            <table class="comparison-table">
+                <thead>
+                    <tr style="background: linear-gradient(135deg, #0d9488, #14b8a6); color: white;">
+                        <th class="text-left">Metric</th>
+                        <th class="text-left">Meaning</th>
+                        <th class="text-left">Why It Matters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-bold">Search Volume</td>
+                        <td>Avg. monthly searches for a keyword</td>
+                        <td>Higher volume = more potential traffic</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">Keyword Difficulty (KD%)</td>
+                        <td>How hard to rank (0-100 scale)</td>
+                        <td>Lower KD = easier to rank on page 1</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">CPC (Cost Per Click)</td>
+                        <td>Average price advertisers pay per click</td>
+                        <td>High CPC = commercial/commercial intent</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">SERP Features</td>
+                        <td>Featured snippets, PAA, image packs</td>
+                        <td>Helps you target special result types</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">Trend</td>
+                        <td>Search volume over 12 months</td>
+                        <td>Identifies seasonal keywords</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- On-Page vs Off-Page Comparison -->
+        <div class="bg-slate-50 p-3 rounded-lg shadow-sm mb-4 break-inside-avoid">
+            <h4 class="font-bold text-sm text-slate-800 border-b pb-1 mb-2">⚔️ On-Page vs Off-Page SEO (Must Know!)</h4>
+            <table class="comparison-table">
+                <thead>
+                    <tr style="background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white;">
+                        <th>Aspect</th>
+                        <th>On-Page SEO</th>
+                        <th>Off-Page SEO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="font-bold">Definition</td><td>Optimizations done ON your website</td><td>Actions taken OUTSIDE your website</td></tr>
+                    <tr><td class="font-bold">Examples</td><td>Title tags, Meta descriptions, H1-H6, Alt text, URL structure</td><td>Backlinks, Social sharing, Guest blogging, Influencer mentions</td></tr>
+                    <tr><td class="font-bold">Control</td><td>Full control (you edit the code)</td><td>Limited control (depends on others)</td></tr>
+                    <tr><td class="font-bold">Goal</td><td>Make pages relevant to search queries</td><td>Build authority & trust</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Viva Questions for Practical 1 -->
+        <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-300 shadow-sm break-inside-avoid">
+            <h4 class="font-bold text-sm text-yellow-900 uppercase mb-2 border-b border-yellow-300 pb-1">🎯 Practical 1: Viva Questions & Answers</h4>
+            <div class="viva-q-card">
+                <span class="q-label">Q1</span> <b class="text-sm">What is SEMrush and why did you use it?</b>
+                <p class="text-xs text-slate-700 mt-1">SEMrush is an all-in-one SEO tool used for keyword research, competitor analysis, and site audits. I used it because it provides accurate search volume data, keyword difficulty scores, and competitive gap analysis that free tools cannot offer.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q2</span> <b class="text-sm">What is the Keyword Magic Tool in SEMrush?</b>
+                <p class="text-xs text-slate-700 mt-1">It is a feature in SEMrush that generates thousands of keyword ideas from a single seed keyword, along with data on search volume, keyword difficulty, CPC, and trend. You can also filter by match type (Broad, Exact, Phrase, Related).</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q3</span> <b class="text-sm">What is a seed keyword?</b>
+                <p class="text-xs text-slate-700 mt-1">A seed keyword is the base or starting keyword you enter into a keyword research tool. For example, "skincare" is a seed keyword, and the tool generates related keywords like "organic skincare routine" or "best skincare for acne".</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q4</span> <b class="text-sm">What is keyword difficulty and what value did you target?</b>
+                <p class="text-xs text-slate-700 mt-1">Keyword Difficulty (KD%) is a metric from 0-100 showing how hard it is to rank for a keyword. I targeted keywords with KD below 60 because they are easier to rank for, especially for a new website with low domain authority.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q5</span> <b class="text-sm">How did you use Excel for keyword analysis?</b>
+                <p class="text-xs text-slate-700 mt-1">I exported the keyword data from SEMrush as CSV, opened it in Excel, sorted keywords by search volume (high to low), filtered by keyword difficulty, grouped keywords by search intent (Informational, Transactional, Navigational), and created a priority list for content creation.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q6</span> <b class="text-sm">What are the 3 types of search intent?</b>
+                <p class="text-xs text-slate-700 mt-1"><b>Informational:</b> User wants to learn (e.g., "how to do SEO"). <b>Transactional:</b> User wants to buy (e.g., "buy SEO tool"). <b>Navigational:</b> User wants to find a specific site (e.g., "SEMrush login").</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q7</span> <b class="text-sm">What on-page SEO optimizations did you propose?</b>
+                <p class="text-xs text-slate-700 mt-1">I proposed adding the primary keyword in the Title Tag, Meta Description (under 160 chars), H1 heading, image Alt Text, and URL slug. Also ensuring internal linking, fast page speed, and mobile responsiveness.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q8</span> <b class="text-sm">What off-page SEO optimizations did you propose?</b>
+                <p class="text-xs text-slate-700 mt-1">Guest blogging on relevant sites for backlinks, submitting to social bookmarking sites, creating shareable infographics, reaching out for link exchanges, and building brand mentions on forums like Quora and Reddit.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q9</span> <b class="text-sm">What is a long-tail keyword? Why target it?</b>
+                <p class="text-xs text-slate-700 mt-1">A long-tail keyword is a specific phrase of 3+ words (e.g., "best organic face wash for oily skin"). They have lower search volume but higher conversion rate because the user's intent is very specific.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q10</span> <b class="text-sm">What is a Site Audit in SEMrush?</b>
+                <p class="text-xs text-slate-700 mt-1">A Site Audit crawls your website and identifies technical SEO issues like broken links, missing meta tags, slow page speed, duplicate content, and mobile usability errors. It gives an overall site health score.</p>
+            </div>
+        </div>
+
+        <div class="bg-amber-50 p-3 rounded-lg border-l-4 border-amber-400 mt-4 break-inside-avoid shadow-sm flex items-start gap-2">
+            <span class="text-xl">🧠</span>
+            <div>
+                <b class="text-amber-800 text-sm">MEMORY TRICK: On-Page SEO Checklist</b>
+                <p class="text-xs text-slate-700">Remember <b>"THUMB"</b> — <b>T</b>itle Tag, <b>H</b>eadings (H1-H6), <b>U</b>RL Structure, <b>M</b>eta Description, <b>B</b>ody Content (keywords + internal links).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. PRACTICAL 3: EMAIL MARKETING CAMPAIGN (Mailchimp)
+    =========================================== -->
+    <section id="sec6" class="topic-card" style="border-left-color: #d97706;">
+        <div class="practical-number" style="background: linear-gradient(135deg, #d97706, #f59e0b);">3</div>
+        <h2 class="text-3xl handwritten font-bold text-amber-700 border-b-2 border-amber-100 pb-2 mb-4">Practical 3: Email Marketing Campaign</h2>
+        <span class="badge bg-amber-200 text-amber-800">Tool: Mailchimp</span>
+
+        <!-- Email Marketing Image -->
+        <div class="max-w-lg mx-auto mb-4">
+            <img src="assets/images/email-marketing.png" alt="Email Marketing Campaign" class="section-image" style="border-color:#fde68a;">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 break-inside-avoid">
+            <!-- Mailchimp Detailed Workflow -->
+            <div class="bg-amber-50 p-4 rounded-lg border border-amber-200 shadow-sm">
+                <h4 class="font-bold text-sm text-amber-900 uppercase mb-2 border-b border-amber-200 pb-1">📧 Mailchimp Step-by-Step Practical</h4>
+                <ol class="step-list text-xs text-slate-700 space-y-2">
+                    <li><b>Create Account</b> on Mailchimp (Free plan allows 500 contacts).</li>
+                    <li>Go to <b>Audience</b> → Import CSV or manually add subscriber emails.</li>
+                    <li>Create <b>Audience Segments</b> (e.g., by age, location, past purchases).</li>
+                    <li>Click <b>Create Campaign</b> → Choose "Regular Email".</li>
+                    <li>Select your <b>Audience/Segment</b> to send to.</li>
+                    <li>Design the email using <b>drag-and-drop builder</b> or choose a template.</li>
+                    <li>Add <b>Subject Line</b> (keep under 50 chars, use personalization like [FNAME]).</li>
+                    <li><b>Schedule</b> the campaign for optimal time (Tue-Thu, 10am-12pm).</li>
+                    <li>After sending, check <b>Reports</b> for Open Rate, CTR, Bounces.</li>
+                </ol>
+            </div>
+
+            <!-- Email Campaign Metrics -->
+            <div class="bg-white border border-gray-200 p-4 rounded-lg shadow-sm">
+                <h4 class="font-bold text-sm text-slate-700 uppercase mb-2 border-b pb-1">📊 Email Campaign Metrics to Track</h4>
+                <table class="comparison-table text-xs">
+                    <thead>
+                        <tr style="background: linear-gradient(135deg, #d97706, #f59e0b); color: white;">
+                            <th class="text-left">Metric</th>
+                            <th class="text-left">Good Benchmark</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="font-bold">Open Rate</td><td>15-25%</td></tr>
+                        <tr><td class="font-bold">Click-Through Rate (CTR)</td><td>2-5%</td></tr>
+                        <tr><td class="font-bold">Bounce Rate</td><td>Below 2%</td></tr>
+                        <tr><td class="font-bold">Unsubscribe Rate</td><td>Below 0.5%</td></tr>
+                        <tr><td class="font-bold">Conversion Rate</td><td>1-3%</td></tr>
+                    </tbody>
+                </table>
+                <div class="bg-green-50 p-2 mt-3 rounded text-xs text-green-800 border border-green-200">
+                    <b>💡 Pro Tip:</b> Always A/B test your subject lines! Send 2 versions to 20% of your list, then send the winner to the remaining 80%.
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Anatomy -->
+        <div class="bg-yellow-50 p-3 rounded-lg shadow-sm mb-4 break-inside-avoid">
+            <h4 class="font-bold text-sm text-slate-800 border-b pb-1 mb-2">✉️ Anatomy of a Perfect Email (Viva Answer Template)</h4>
+            <div class="flowchart-box">
+                <b>Subject Line</b> (50 chars, catchy + personalized)<br>
+                &darr;<br>
+                <b>Preheader Text</b> (Preview text after subject, 85-100 chars)<br>
+                &darr;<br>
+                <b>Header Image / Logo</b> (Brand identity)<br>
+                &darr;<br>
+                <b>Body Content</b> (Short paragraphs, bullet points, 1 CTA button)<br>
+                &darr;<br>
+                <b>CTA Button</b> (Clear action: "Shop Now", "Read More", "Get 20% Off")<br>
+                &darr;<br>
+                <b>Footer</b> (Unsubscribe link, Company address, Social icons)
+            </div>
+        </div>
+
+        <!-- Audience Segmentation Detail -->
+        <div class="bg-blue-50 p-3 rounded-lg shadow-sm mb-4 break-inside-avoid">
+            <h4 class="font-bold text-sm text-blue-900 border-b border-blue-200 pb-1 mb-2">🎯 What is Audience Segmentation? (Must-Know for Viva)</h4>
+            <p class="text-xs text-slate-700 mb-2">Audience Segmentation is dividing your email subscriber list into smaller groups based on specific criteria so you can send more targeted, relevant emails. This dramatically improves open rates and conversions.</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                <div class="bg-white p-2 rounded border border-blue-200 text-center">
+                    <b class="text-blue-700">Demographic</b><br>Age, Gender, Location
+                </div>
+                <div class="bg-white p-2 rounded border border-blue-200 text-center">
+                    <b class="text-blue-700">Behavioral</b><br>Past purchases, Email opens
+                </div>
+                <div class="bg-white p-2 rounded border border-blue-200 text-center">
+                    <b class="text-blue-700">Psychographic</b><br>Interests, Values
+                </div>
+                <div class="bg-white p-2 rounded border border-blue-200 text-center">
+                    <b class="text-blue-700">Transactional</b><br>Cart abandoners, VIP buyers
+                </div>
+            </div>
+        </div>
+
+        <!-- Viva Questions for Practical 3 -->
+        <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-300 shadow-sm break-inside-avoid">
+            <h4 class="font-bold text-sm text-yellow-900 uppercase mb-2 border-b border-yellow-300 pb-1">🎯 Practical 3: Viva Questions & Answers</h4>
+            <div class="viva-q-card">
+                <span class="q-label">Q1</span> <b class="text-sm">What is Mailchimp and why did you choose it?</b>
+                <p class="text-xs text-slate-700 mt-1">Mailchimp is an email marketing and automation platform that allows you to create, send, and analyze email campaigns. I chose it because it offers a free plan for up to 500 contacts, has an easy drag-and-drop email builder, and provides detailed analytics.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q2</span> <b class="text-sm">What is the difference between a Campaign and an Automation?</b>
+                <p class="text-xs text-slate-700 mt-1">A Campaign is a one-time email sent to a list (e.g., a monthly newsletter). An Automation is a triggered email series that sends automatically based on user actions (e.g., a "Welcome" email when someone subscribes, or an "Abandoned Cart" reminder).</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q3</span> <b class="text-sm">How did you segment your email list?</b>
+                <p class="text-xs text-slate-700 mt-1">I segmented the list by demographics (age, location) and behavior (past purchase history, email engagement level). This ensures each group receives content relevant to their interests, improving open rates and reducing unsubscribes.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q4</span> <b class="text-sm">What is a good Open Rate? How did you improve yours?</b>
+                <p class="text-xs text-slate-700 mt-1">A good open rate is 15-25%. I improved mine by writing catchy subject lines under 50 characters, using personalization (first name in subject), avoiding spam trigger words like "FREE" or "BUY NOW", and sending at optimal times (Tuesday-Thursday, 10am).</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q5</span> <b class="text-sm">What is the CAN-SPAM Act?</b>
+                <p class="text-xs text-slate-700 mt-1">The CAN-SPAM Act is a US law that sets rules for commercial email. Key rules: Don't use deceptive subject lines, identify the email as an ad, include a valid physical address, and provide a clear unsubscribe option. Violations can result in heavy fines.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q6</span> <b class="text-sm">What is A/B Testing in email marketing?</b>
+                <p class="text-xs text-slate-700 mt-1">A/B Testing is sending two different versions of an email (different subject lines, CTAs, or designs) to a small portion of your list, seeing which performs better, and then sending the winning version to the rest of the list.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q7</span> <b class="text-sm">What is a bounce rate in email? Types?</b>
+                <p class="text-xs text-slate-700 mt-1"><b>Hard Bounce:</b> Permanent failure (invalid/non-existent email address). <b>Soft Bounce:</b> Temporary failure (inbox full, server down). High bounce rates damage your sender reputation.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q8</span> <b class="text-sm">What is a drip campaign?</b>
+                <p class="text-xs text-slate-700 mt-1">A drip campaign is a series of automated emails sent on a schedule or triggered by user actions. Example: Day 1 — Welcome email, Day 3 — Feature highlights, Day 7 — Discount offer, Day 14 — Reminder if no purchase.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         7. PRACTICAL 5: INSTAGRAM INFLUENCER MARKETING
+    =========================================== -->
+    <section id="sec7" class="topic-card" style="border-left-color: #db2777;">
+        <div class="practical-number" style="background: linear-gradient(135deg, #db2777, #ec4899);">5</div>
+        <h2 class="text-3xl handwritten font-bold text-pink-700 border-b-2 border-pink-100 pb-2 mb-4">Practical 5: Instagram Influencers for Brand Promotion</h2>
+        <span class="badge bg-pink-200 text-pink-800">Tools: Heepify + Instagram + Excel + Canva</span>
+
+        <!-- Influencer Marketing Image -->
+        <div class="max-w-lg mx-auto mb-4">
+            <img src="assets/images/influencer-marketing.png" alt="Instagram Influencer Marketing" class="section-image" style="border-color:#fbcfe8;">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 break-inside-avoid">
+            <!-- Heepify Overview -->
+            <div class="bg-pink-50 p-4 rounded-lg border border-pink-200 shadow-sm">
+                <h4 class="font-bold text-sm text-pink-900 uppercase mb-2 border-b border-pink-200 pb-1">🔍 What is Heepify?</h4>
+                <p class="text-xs text-slate-700 mb-2"><b>Heepify</b> is an influencer discovery and analytics platform that helps brands find the right creators for collaborations. It evaluates influencers based on audience demographics, engagement rates, authenticity (fake follower detection), and content alignment with brand values.</p>
+                <p class="text-xs text-slate-700"><b>Why use Heepify?</b> Manual influencer searching on Instagram is time-consuming. Heepify provides data-driven insights, filters by niche/location/followers, and detects fake followers to ensure genuine partnerships.</p>
+            </div>
+
+            <!-- Step-by-step Practical -->
+            <div class="bg-white border border-gray-200 p-4 rounded-lg shadow-sm">
+                <h4 class="font-bold text-sm text-slate-700 uppercase mb-2 border-b pb-1">📋 Step-by-Step Practical Workflow</h4>
+                <ol class="step-list text-xs text-slate-700 space-y-2">
+                    <li>Define your brand niche (e.g., sustainable fashion).</li>
+                    <li>Use <b>Heepify</b> to search influencers by niche, location, and engagement rate.</li>
+                    <li>Check <b>audience authenticity</b> — reject influencers with >20% fake followers.</li>
+                    <li>Evaluate <b>engagement rate</b> — target micro-influencers (1-4%+ engagement).</li>
+                    <li>Use <b>Instagram native search</b> to audit niche hashtags (#SustainableFashion, #EcoFriendly).</li>
+                    <li>Organize creator details in <b>Microsoft Excel</b> (Name, Followers, Engagement %, Niche, Contact, Collaboration Type).</li>
+                    <li>Create visual brand assets in <b>Canva</b> (Mood board, Brand Guidelines, Campaign Brief).</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Influencer Tiers -->
+        <div class="bg-purple-50 p-3 rounded-lg shadow-sm mb-4 break-inside-avoid">
+            <h4 class="font-bold text-sm text-purple-900 border-b border-purple-200 pb-1 mb-2">📊 Influencer Tiers (Must Know for Viva!)</h4>
+            <table class="comparison-table text-xs">
+                <thead>
+                    <tr style="background: linear-gradient(135deg, #db2777, #ec4899); color: white;">
+                        <th class="text-left">Type</th>
+                        <th class="text-left">Followers</th>
+                        <th class="text-left">Avg. Engagement</th>
+                        <th class="text-left">Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="font-bold">Nano</td><td>1K - 10K</td><td>5-8% (Highest)</td><td>Hyper-local, niche trust</td></tr>
+                    <tr><td class="font-bold">Micro</td><td>10K - 50K</td><td>3-5%</td><td>Targeted reach, high trust</td></tr>
+                    <tr><td class="font-bold">Mid-Tier</td><td>50K - 500K</td><td>1-3%</td><td>Balanced reach + engagement</td></tr>
+                    <tr><td class="font-bold">Macro</td><td>500K - 1M</td><td>0.5-2%</td><td>Broad awareness campaigns</td></tr>
+                    <tr><td class="font-bold">Mega/Celebrity</td><td>1M+</td><td>0.1-1%</td><td>Mass brand awareness</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Excel Tracker Format -->
+        <div class="bg-green-50 p-3 rounded-lg shadow-sm mb-4 break-inside-avoid">
+            <h4 class="font-bold text-sm text-green-900 border-b border-green-200 pb-1 mb-2">📋 Excel Influencer Tracker Format</h4>
+            <div class="overflow-x-auto">
+                <table class="comparison-table text-xs">
+                    <thead>
+                        <tr style="background: linear-gradient(135deg, #16a34a, #22c55e); color: white;">
+                            <th>Name</th><th>Handle</th><th>Followers</th><th>Engagement %</th><th>Niche</th><th>Authenticity</th><th>Contact</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Priya Sharma</td><td>@priya.eco</td><td>25K</td><td>4.2%</td><td>Sustainable Fashion</td><td>92% Real</td><td>priya@email.com</td><td>Reached Out</td></tr>
+                        <tr><td>Amit Verma</td><td>@amitgreen</td><td>12K</td><td>5.8%</td><td>Eco Lifestyle</td><td>97% Real</td><td>amit@email.com</td><td>Confirmed</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Viva Questions for Practical 5 -->
+        <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-300 shadow-sm break-inside-avoid">
+            <h4 class="font-bold text-sm text-yellow-900 uppercase mb-2 border-b border-yellow-300 pb-1">🎯 Practical 5: Viva Questions & Answers</h4>
+            <div class="viva-q-card">
+                <span class="q-label">Q1</span> <b class="text-sm">What is Heepify and how did you use it?</b>
+                <p class="text-xs text-slate-700 mt-1">Heepify is an influencer discovery platform. I used it to find creators aligned with sustainable values, filtered by niche and location, checked their audience authenticity score (rejecting those with >20% fake followers), and evaluated their engagement rate to ensure genuine partnerships.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q2</span> <b class="text-sm">Why did you choose micro-influencers over celebrities?</b>
+                <p class="text-xs text-slate-700 mt-1">Micro-influencers (10K-50K) have higher engagement rates (3-5%), more niche audiences, stronger trust with followers, and are more cost-effective. A celebrity might give reach, but micro-influencers give conversion.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q3</span> <b class="text-sm">How did you audit hashtags on Instagram?</b>
+                <p class="text-xs text-slate-700 mt-1">I searched niche-specific hashtags in Instagram's search bar, checked the number of posts under each tag, analyzed the top-performing content, and identified which hashtags had active, engaged communities. I also checked related hashtags suggested by Instagram.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q4</span> <b class="text-sm">What is a fake follower and why is it dangerous?</b>
+                <p class="text-xs text-slate-700 mt-1">A fake follower is a bot or inactive account. If an influencer has many fake followers, your brand pays for reach that doesn't exist. These accounts never engage or purchase, making the collaboration a waste of budget. Heepify's authenticity score helps detect this.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q5</span> <b class="text-sm">How did you create brand assets in Canva for this practical?</b>
+                <p class="text-xs text-slate-700 mt-1">I created a Visual Brand Guidelines document in Canva including brand color palette (hex codes), logo usage rules, typography standards, mood board with aesthetic inspiration, and a Campaign Brief template to share with influencers so they understand the brand's visual identity.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q6</span> <b class="text-sm">What metrics did you track in the Excel sheet?</b>
+                <p class="text-xs text-slate-700 mt-1">Influencer Name, Instagram Handle, Follower Count, Engagement Rate (%), Niche/Category, Authenticity Score, Contact Email, Collaboration Status, and Promo Code assigned for tracking sales.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q7</span> <b class="text-sm">How do you measure influencer campaign success?</b>
+                <p class="text-xs text-slate-700 mt-1">By tracking unique promo codes (sales attribution), affiliate link clicks, engagement on the sponsored post (likes, comments, saves), follower growth during the campaign, and using UTM parameters to track traffic from the influencer's link in Google Analytics.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q8</span> <b class="text-sm">What is engagement rate and how is it calculated?</b>
+                <p class="text-xs text-slate-700 mt-1">Engagement Rate = (Total Likes + Comments + Saves) / Total Followers × 100. It measures how actively the audience interacts with an influencer's content. A rate above 3% is considered good for micro-influencers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8. PRACTICAL 6: CANVA YOUTUBE BRANDING
+    =========================================== -->
+    <section id="sec8" class="topic-card" style="border-left-color: #0891b2;">
+        <div class="practical-number" style="background: linear-gradient(135deg, #0891b2, #06b6d4);">6</div>
+        <h2 class="text-3xl handwritten font-bold text-cyan-700 border-b-2 border-cyan-100 pb-2 mb-4">Practical 6: Canva Designs for YouTube Channel Branding</h2>
+        <span class="badge bg-cyan-200 text-cyan-800">Channel: "Tasty Bites Kitchen" | Tool: Canva</span>
+
+        <!-- Canva YouTube Branding Image -->
+        <div class="max-w-lg mx-auto mb-4">
+            <img src="assets/images/canva-youtube-branding.png" alt="Canva YouTube Channel Branding" class="section-image" style="border-color:#a5f3fc;">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 break-inside-avoid">
+            <!-- Channel Banner -->
+            <div class="bg-cyan-50 p-4 rounded-lg border border-cyan-200 shadow-sm text-center">
+                <div class="text-3xl mb-2">🖼️</div>
+                <h4 class="font-bold text-sm text-cyan-900 uppercase mb-2">1. Channel Banner</h4>
+                <p class="text-xs text-slate-700"><b>Size:</b> 2560 x 1440 px (Safe area: 1546 x 423 px for mobile)</p>
+                <p class="text-xs text-slate-700 mt-1"><b>Content:</b> Channel name "Tasty Bites Kitchen", tagline "Delicious Recipes Made Simple!", upload schedule, and appetizing food imagery.</p>
+                <p class="text-xs text-slate-700 mt-1"><b>Design Tips:</b> Use warm colors (orange, red, yellow) — they trigger appetite. Keep text centered in safe area.</p>
+            </div>
+
+            <!-- Profile Picture -->
+            <div class="bg-orange-50 p-4 rounded-lg border border-orange-200 shadow-sm text-center">
+                <div class="text-3xl mb-2">👤</div>
+                <h4 class="font-bold text-sm text-orange-900 uppercase mb-2">2. Profile Picture (Logo)</h4>
+                <p class="text-xs text-slate-700"><b>Size:</b> 800 x 800 px (Displays as circular)</p>
+                <p class="text-xs text-slate-700 mt-1"><b>Content:</b> A clean logo — chef hat + fork icon, or a stylized "TB" monogram inside a plate shape.</p>
+                <p class="text-xs text-slate-700 mt-1"><b>Design Tips:</b> Must be readable at small sizes. Use high contrast. No text-heavy designs — it becomes a tiny circle!</p>
+            </div>
+
+            <!-- Thumbnail Template -->
+            <div class="bg-purple-50 p-4 rounded-lg border border-purple-200 shadow-sm text-center">
+                <div class="text-3xl mb-2">🎬</div>
+                <h4 class="font-bold text-sm text-purple-900 uppercase mb-2">3. Thumbnail Template</h4>
+                <p class="text-xs text-slate-700"><b>Size:</b> 1280 x 720 px (16:9 ratio)</p>
+                <p class="text-xs text-slate-700 mt-1"><b>Content:</b> Big food image (70%), bold text "5-MIN PASTA!", surprised face, and consistent border color.</p>
+                <p class="text-xs text-slate-700 mt-1"><b>Design Tips:</b> 3 colors max, giant readable font, emotional face (studies show faces = 30% more clicks).</p>
+            </div>
+        </div>
+
+        <!-- Canva Brand Kit -->
+        <div class="bg-teal-50 p-3 rounded-lg shadow-sm mb-4 break-inside-avoid">
+            <h4 class="font-bold text-sm text-teal-900 border-b border-teal-200 pb-1 mb-2">🎨 "Tasty Bites Kitchen" — Brand Kit Setup in Canva</h4>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                <div class="bg-white p-2 rounded border border-teal-200 text-center">
+                    <b class="text-teal-700">Primary Color</b><br>
+                    <div style="background:#FF6B35;width:40px;height:40px;border-radius:8px;margin:4px auto;border:2px solid #ddd;"></div>
+                    #FF6B35 (Warm Orange)
+                </div>
+                <div class="bg-white p-2 rounded border border-teal-200 text-center">
+                    <b class="text-teal-700">Secondary Color</b><br>
+                    <div style="background:#2D3047;width:40px;height:40px;border-radius:8px;margin:4px auto;border:2px solid #ddd;"></div>
+                    #2D3047 (Dark Navy)
+                </div>
+                <div class="bg-white p-2 rounded border border-teal-200 text-center">
+                    <b class="text-teal-700">Accent Color</b><br>
+                    <div style="background:#E8C547;width:40px;height:40px;border-radius:8px;margin:4px auto;border:2px solid #ddd;"></div>
+                    #E8C547 (Golden Yellow)
+                </div>
+                <div class="bg-white p-2 rounded border border-teal-200 text-center">
+                    <b class="text-teal-700">Typography</b><br>
+                    <b style="font-family:sans-serif; font-size:16px;">Bebas Neue</b><br>
+                    (Bold, impact-style)
+                </div>
+            </div>
+        </div>
+
+        <!-- Viva Questions for Practical 6 -->
+        <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-300 shadow-sm break-inside-avoid">
+            <h4 class="font-bold text-sm text-yellow-900 uppercase mb-2 border-b border-yellow-300 pb-1">🎯 Practical 6: Viva Questions & Answers</h4>
+            <div class="viva-q-card">
+                <span class="q-label">Q1</span> <b class="text-sm">What is Canva and what are its key features?</b>
+                <p class="text-xs text-slate-700 mt-1">Canva is an online graphic design tool that allows users to create professional designs using drag-and-drop. Key features: thousands of templates, Brand Kit for consistency, real-time collaboration, export in PNG/JPG/PDF/MP4, and a huge library of stock photos, icons, and fonts.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q2</span> <b class="text-sm">What is a Brand Kit in Canva?</b>
+                <p class="text-xs text-slate-700 mt-1">A Brand Kit is a feature that stores your brand's logos, color palette (hex codes), approved typography, and brand guidelines in one place. This ensures every design stays consistent with your brand identity, even when multiple team members create content.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q3</span> <b class="text-sm">Why is the YouTube banner safe area important?</b>
+                <p class="text-xs text-slate-700 mt-1">YouTube banners are displayed differently on TV (full 2560x1440), desktop (2560x423), and mobile (1546x423). The safe area (1546x423 px) is the only zone visible across ALL devices. Important text and logos must be within this area.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q4</span> <b class="text-sm">Why do thumbnails need faces and big text?</b>
+                <p class="text-xs text-slate-700 mt-1">Research shows thumbnails with human faces get 30% more clicks because faces create emotional connection. Big, bold text (3-5 words) is essential because thumbnails are tiny on mobile. The text must be readable even at the smallest display size.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q5</span> <b class="text-sm">What color theory did you apply and why?</b>
+                <p class="text-xs text-slate-700 mt-1">I used warm colors (orange #FF6B35, yellow #E8C547) as primary because warm colors trigger appetite and excitement — proven in food marketing. I contrasted them with dark navy (#2D3047) for text readability. The 60-30-10 rule was followed: 60% primary, 30% secondary, 10% accent.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q6</span> <b class="text-sm">What file format did you export and why?</b>
+                <p class="text-xs text-slate-700 mt-1">I exported as PNG for the banner, profile picture, and thumbnails because PNG supports transparency and gives lossless quality. YouTube compresses JPG uploads, so PNG retains better clarity, especially for text and logos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         9. PRACTICAL 7: GOOGLE ANALYTICS
+    =========================================== -->
+    <section id="sec9" class="topic-card" style="border-left-color: #ea580c;">
+        <div class="practical-number" style="background: linear-gradient(135deg, #ea580c, #f97316);">7</div>
+        <h2 class="text-3xl handwritten font-bold text-orange-700 border-b-2 border-orange-100 pb-2 mb-4">Practical 7: Web Analytics using Google Analytics</h2>
+        <span class="badge bg-orange-200 text-orange-800">Tool: Google Analytics Demo Account | Output: Microsoft Word</span>
+
+        <!-- Google Analytics Image -->
+        <div class="max-w-lg mx-auto mb-4">
+            <img src="assets/images/google-analytics.png" alt="Google Analytics Dashboard" class="section-image" style="border-color:#fed7aa;">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 break-inside-avoid">
+            <!-- GA Overview -->
+            <div class="bg-orange-50 p-4 rounded-lg border border-orange-200 shadow-sm">
+                <h4 class="font-bold text-sm text-orange-900 uppercase mb-2 border-b border-orange-200 pb-1">📊 Google Analytics: Key Reports</h4>
+                <ol class="step-list text-xs text-slate-700 space-y-2">
+                    <li><b>Real-Time Report:</b> See who is on your site RIGHT NOW (active users, pages, locations).</li>
+                    <li><b>Audience Report:</b> Demographics (age, gender), Geo (country, city), Behavior (new vs returning), Technology (browser, device).</li>
+                    <li><b>Acquisition Report:</b> Where traffic comes from — Organic Search, Direct, Social, Referral, Paid.</li>
+                    <li><b>Behavior Report:</b> Which pages are visited most, site search terms, behavior flow (page-to-page navigation).</li>
+                    <li><b>Conversion Report:</b> Goal completions, e-commerce revenue, funnel visualization.</li>
+                </ol>
+            </div>
+
+            <!-- Practical Steps -->
+            <div class="bg-white border border-gray-200 p-4 rounded-lg shadow-sm">
+                <h4 class="font-bold text-sm text-slate-700 uppercase mb-2 border-b pb-1">📋 Step-by-Step Practical Workflow</h4>
+                <ol class="step-list text-xs text-slate-700 space-y-2">
+                    <li>Access the <b>Google Analytics Demo Account</b> (Google Merchandise Store).</li>
+                    <li>Go to <b>Behavior → Site Content → All Pages</b> to find pages with highest bounce rates.</li>
+                    <li>Go to <b>Behavior → Site Speed → Page Timings</b> to find slowest loading pages.</li>
+                    <li>Identify <b>top 3 problem pages</b> (high bounce + slow load).</li>
+                    <li>Analyze the page layout — what's causing users to leave?</li>
+                    <li>Propose specific fixes (redesign, add CTAs, compress images, improve mobile layout).</li>
+                    <li>Document all findings and recommendations in <b>Microsoft Word</b>.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- GA4 vs Universal Analytics -->
+        <div class="bg-blue-50 p-3 rounded-lg shadow-sm mb-4 break-inside-avoid">
+            <h4 class="font-bold text-sm text-blue-900 border-b border-blue-200 pb-1 mb-2">🔄 GA4 vs Universal Analytics (Hot Viva Topic!)</h4>
+            <table class="comparison-table text-xs">
+                <thead>
+                    <tr style="background: linear-gradient(135deg, #ea580c, #f97316); color: white;">
+                        <th>Feature</th>
+                        <th>Universal Analytics (Old)</th>
+                        <th>GA4 (Current)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="font-bold">Data Model</td><td>Session-based</td><td>Event-based (more flexible)</td></tr>
+                    <tr><td class="font-bold">Tracking</td><td>Pageviews focused</td><td>Events focused (scrolls, clicks, video plays)</td></tr>
+                    <tr><td class="font-bold">Machine Learning</td><td>Limited</td><td>Predictive metrics (purchase probability)</td></tr>
+                    <tr><td class="font-bold">Cross-Platform</td><td>Web only (separate app tracking)</td><td>Web + App in one property</td></tr>
+                    <tr><td class="font-bold">User Identification</td><td>Client ID (cookie-based)</td><td>User ID + Google Signals + Modeling</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bounce Rate Improvement -->
+        <div class="bg-red-50 p-3 rounded-lg shadow-sm mb-4 break-inside-avoid">
+            <h4 class="font-bold text-sm text-red-900 border-b border-red-200 pb-1 mb-2">🔧 How to Reduce Bounce Rate (Practical Viva Answer)</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div class="bg-white p-2 rounded border border-red-200">
+                    <b class="text-red-700">1. Improve Page Speed</b><br>Compress images (use WebP), minify CSS/JS, use CDN. Every 1-second delay increases bounce rate by 32%.
+                </div>
+                <div class="bg-white p-2 rounded border border-red-200">
+                    <b class="text-red-700">2. Mobile Optimization</b><br>Ensure responsive design, large tap targets, readable font sizes (>16px). 60%+ traffic is mobile.
+                </div>
+                <div class="bg-white p-2 rounded border border-red-200">
+                    <b class="text-red-700">3. Add Clear CTAs</b><br>Place prominent "Read Next", "Shop Now", or "Subscribe" buttons so users click through instead of leaving.
+                </div>
+                <div class="bg-white p-2 rounded border border-red-200">
+                    <b class="text-red-700">4. Internal Linking</b><br>Add related article links, breadcrumbs, and navigation menus so users explore more pages.
+                </div>
+            </div>
+        </div>
+
+        <!-- Viva Questions for Practical 7 -->
+        <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-300 shadow-sm break-inside-avoid">
+            <h4 class="font-bold text-sm text-yellow-900 uppercase mb-2 border-b border-yellow-300 pb-1">🎯 Practical 7: Viva Questions & Answers</h4>
+            <div class="viva-q-card">
+                <span class="q-label">Q1</span> <b class="text-sm">What is the Google Analytics Demo Account?</b>
+                <p class="text-xs text-slate-700 mt-1">The GA Demo Account is a fully functional Google Analytics property for the Google Merchandise Store that Google provides for learning. It contains real data from an actual e-commerce store, allowing students to explore reports without needing their own website.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q2</span> <b class="text-sm">How did you find pages with the highest bounce rate?</b>
+                <p class="text-xs text-slate-700 mt-1">In GA4, I went to Reports → Engagement → Pages and Screens, then sorted by Bounce Rate in descending order. Pages with bounce rates above 70% were flagged as problematic and needed layout/content improvements.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q3</span> <b class="text-sm">How did you identify the slowest loading pages?</b>
+                <p class="text-xs text-slate-700 mt-1">I navigated to Reports → Engagement → Pages and Screens, then looked at the "Average Engagement Time" and used the Site Speed report. Pages with load times above 3 seconds were noted as needing optimization (image compression, code minification).</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q4</span> <b class="text-sm">What is the difference between a Session and a User?</b>
+                <p class="text-xs text-slate-700 mt-1"><b>User:</b> A unique individual who visits your website (identified by cookie/User ID). <b>Session:</b> A group of interactions by a user within a time period (30 mins by default). One User can have multiple Sessions.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q5</span> <b class="text-sm">What are UTM Parameters and why use them?</b>
+                <p class="text-xs text-slate-700 mt-1">UTM Parameters are tags added to URLs to track the source of traffic in GA. Format: utm_source (e.g., facebook), utm_medium (e.g., cpc), utm_campaign (e.g., summer_sale). They help identify which marketing efforts drive the most traffic and conversions.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q6</span> <b class="text-sm">What improvements did you propose for high-bounce pages?</b>
+                <p class="text-xs text-slate-700 mt-1">I proposed: (1) Compressing large images to improve load speed, (2) Adding clear CTA buttons above the fold, (3) Adding internal links to related products, (4) Improving mobile layout for smaller screens, (5) Adding a search bar so users can easily find what they need.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q7</span> <b class="text-sm">What is a Goal in Google Analytics?</b>
+                <p class="text-xs text-slate-700 mt-1">A Goal is a specific action you want users to complete on your website, like completing a purchase, signing up for a newsletter, or spending 5+ minutes on a page. GA tracks how many sessions result in goal completions (Conversion Rate).</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q8</span> <b class="text-sm">What is the difference between Bounce Rate and Exit Rate?</b>
+                <p class="text-xs text-slate-700 mt-1"><b>Bounce Rate:</b> % of sessions where the user left from the FIRST page they landed on (no interaction). <b>Exit Rate:</b> % of pageviews that were the LAST page in a session. Every session has an exit, but only single-page sessions are bounces.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         10. PRACTICAL 8: WORDPRESS WEBSITE
+    =========================================== -->
+    <section id="sec10" class="topic-card" style="border-left-color: #4338ca;">
+        <div class="practical-number" style="background: linear-gradient(135deg, #4338ca, #6366f1);">8</div>
+        <h2 class="text-3xl handwritten font-bold text-indigo-700 border-b-2 border-indigo-100 pb-2 mb-4">Practical 8: Create Website Using WordPress</h2>
+        <span class="badge bg-indigo-200 text-indigo-800">Tools: WordPress + Elementor + Local WP</span>
+
+        <!-- WordPress Image -->
+        <div class="max-w-lg mx-auto mb-4">
+            <img src="assets/images/wordpress-elementor.png" alt="WordPress Elementor Website Building" class="section-image" style="border-color:#c7d2fe;">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 break-inside-avoid">
+            <!-- Elementor Page Builder -->
+            <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-200 shadow-sm">
+                <h4 class="font-bold text-sm text-indigo-900 uppercase mb-2 border-b border-indigo-200 pb-1">🏗️ Elementor Page Builder: Key Concepts</h4>
+                <ul class="text-xs text-slate-700 space-y-2">
+                    <li><b class="text-indigo-700">Section:</b> The largest building block. A full-width row on your page. You can set background, padding, and layout (boxed/full-width).</li>
+                    <li><b class="text-indigo-700">Column:</b> Inside each section, you can add 1-6 columns. Columns determine the horizontal layout of your content.</li>
+                    <li><b class="text-indigo-700">Widget:</b> The content elements placed inside columns — Heading, Image, Button, Text Editor, Spacer, Divider, Video, Icon Box, etc.</li>
+                </ul>
+                <div class="flowchart-box mt-3 text-xs">
+                    <b>Page Structure:</b><br>
+                    Section → Column(s) → Widget(s)<br>
+                    <span class="text-indigo-600">Example: Hero Section → 1 Column → Heading Widget + Button Widget</span>
+                </div>
+            </div>
+
+            <!-- Practical Steps -->
+            <div class="bg-white border border-gray-200 p-4 rounded-lg shadow-sm">
+                <h4 class="font-bold text-sm text-slate-700 uppercase mb-2 border-b pb-1">📋 Step-by-Step Practical Workflow</h4>
+                <ol class="step-list text-xs text-slate-700 space-y-2">
+                    <li>Install <b>Local WP</b> → Create a new local WordPress site.</li>
+                    <li>Login to WP Dashboard → Go to <b>Appearance → Themes</b> → Install Astra/GeneratePress.</li>
+                    <li>Install <b>Elementor</b> plugin → Edit Homepage with Elementor.</li>
+                    <li>Build Homepage: <b>Hero Section</b> (Heading + CTA Button), <b>Features Section</b> (3-column Icon Boxes), <b>About Section</b>, <b>Footer</b>.</li>
+                    <li>Install <b>3 Plugins</b>: Yoast SEO, Social Warfare (social sharing), Contact Form 7.</li>
+                    <li>Configure <b>Social Warfare</b> → Add social share buttons on posts/pages for cross-platform sharing.</li>
+                    <li>Publish Pages → Preview → Test on mobile.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- 3 Plugins Table -->
+        <div class="bg-purple-50 p-3 rounded-lg shadow-sm mb-4 break-inside-avoid">
+            <h4 class="font-bold text-sm text-purple-900 border-b border-purple-200 pb-1 mb-2">🔌 3 Must-Install Plugins (Viva Requirement)</h4>
+            <table class="comparison-table text-xs">
+                <thead>
+                    <tr style="background: linear-gradient(135deg, #4338ca, #6366f1); color: white;">
+                        <th class="text-left">Plugin</th>
+                        <th class="text-left">Type</th>
+                        <th class="text-left">Purpose</th>
+                        <th class="text-left">Key Settings</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-bold">Yoast SEO</td>
+                        <td>SEO</td>
+                        <td>On-page SEO optimization — meta titles, descriptions, XML sitemap, readability analysis</td>
+                        <td>Set focus keyword, configure snippet preview, enable XML sitemap</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">Social Warfare</td>
+                        <td>Social Media</td>
+                        <td>Add social share buttons (FB, Twitter, LinkedIn, WhatsApp) to posts/pages</td>
+                        <td>Choose button style, select networks, set share counts visibility</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">Contact Form 7</td>
+                        <td>Functionality</td>
+                        <td>Create contact forms with fields (Name, Email, Message) and email notifications</td>
+                        <td>Create form, add shortcode to page, configure mail settings</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Local WP Explanation -->
+        <div class="bg-blue-50 p-3 rounded-lg shadow-sm mb-4 break-inside-avoid">
+            <h4 class="font-bold text-sm text-blue-900 border-b border-blue-200 pb-1 mb-2">💻 What is Local WP? (Definitely Asked!)</h4>
+            <p class="text-xs text-slate-700 mb-2"><b>Local WP</b> (by Flywheel) is a free local WordPress development tool. It creates a WordPress environment on your computer (localhost) so you can build and test websites without needing web hosting or a domain name. Once ready, you can push the site live.</p>
+            <div class="grid grid-cols-2 gap-2 text-xs mt-2">
+                <div class="bg-white p-2 rounded border border-blue-200"><b class="text-blue-700">Advantage 1:</b> Free — no hosting costs while developing.</div>
+                <div class="bg-white p-2 rounded border border-blue-200"><b class="text-blue-700">Advantage 2:</b> Fast — loads instantly from your computer.</div>
+                <div class="bg-white p-2 rounded border border-blue-200"><b class="text-blue-700">Advantage 3:</b> Safe — experiment without breaking a live site.</div>
+                <div class="bg-white p-2 rounded border border-blue-200"><b class="text-blue-700">Advantage 4:</b> One-click WP installation with SSL support.</div>
+            </div>
+        </div>
+
+        <!-- Viva Questions for Practical 8 -->
+        <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-300 shadow-sm break-inside-avoid">
+            <h4 class="font-bold text-sm text-yellow-900 uppercase mb-2 border-b border-yellow-300 pb-1">🎯 Practical 8: Viva Questions & Answers</h4>
+            <div class="viva-q-card">
+                <span class="q-label">Q1</span> <b class="text-sm">What is WordPress? CMS vs Website Builder?</b>
+                <p class="text-xs text-slate-700 mt-1">WordPress is a Content Management System (CMS) that lets you create and manage websites without coding. Unlike website builders (Wix, Squarespace) which are hosted and all-in-one, WordPress is self-hosted, giving you full control over plugins, themes, and customization.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q2</span> <b class="text-sm">What is Elementor and how does it work?</b>
+                <p class="text-xs text-slate-700 mt-1">Elementor is a drag-and-drop page builder plugin for WordPress. It provides a visual editor where you build pages using Sections → Columns → Widgets. You see changes live in real-time without writing any HTML/CSS code.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q3</span> <b class="text-sm">What is the difference between a Section, Column, and Widget?</b>
+                <p class="text-xs text-slate-700 mt-1"><b>Section:</b> A full-width row on the page (like a container). <b>Column:</b> Divides the section horizontally (1-6 columns). <b>Widget:</b> The actual content placed in a column (heading, image, button). Structure: Section → Column → Widget.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q4</span> <b class="text-sm">What 3 plugins did you install and why?</b>
+                <p class="text-xs text-slate-700 mt-1">(1) <b>Yoast SEO</b> — for on-page SEO optimization (meta tags, XML sitemap, readability). (2) <b>Social Warfare</b> — to add social media share buttons for cross-platform sharing (required in the assignment). (3) <b>Contact Form 7</b> — to add a functional contact form with email notifications.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q5</span> <b class="text-sm">What is the difference between a Theme and a Plugin?</b>
+                <p class="text-xs text-slate-700 mt-1"><b>Theme:</b> Controls the VISUAL appearance of your site (layout, colors, typography). <b>Plugin:</b> Adds FUNCTIONALITY (SEO, contact forms, e-commerce, social sharing). Changing the theme changes how the site looks; plugins change what the site can do.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q6</span> <b class="text-sm">What is Local WP and why use it?</b>
+                <p class="text-xs text-slate-700 mt-1">Local WP is a free local WordPress development tool by Flywheel. It creates a WordPress environment on your localhost so you can build and test websites without buying hosting. It provides one-click WP installation, free SSL, and live link sharing.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q7</span> <b class="text-sm">How did you create the homepage layout with Elementor?</b>
+                <p class="text-xs text-slate-700 mt-1">I created a Hero Section (1 column, full-width background image, Heading widget "Welcome to [Brand]", CTA Button "Explore Now"), a Features Section (3 columns with Icon Box widgets), an About Section (2 columns — image + text), and a Footer Section with copyright text and social icons.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q8</span> <b class="text-sm">What is a Shortcode in WordPress?</b>
+                <p class="text-xs text-slate-700 mt-1">A Shortcode is a WordPress-specific code snippet enclosed in square brackets (e.g., [contact-form-7 id="123"]) that tells WordPress to render a dynamic element. Plugins like Contact Form 7 generate shortcodes that you paste into pages to display forms.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q9</span> <b class="text-sm">How does the Social Warfare plugin enable cross-platform sharing?</b>
+                <p class="text-xs text-slate-700 mt-1">Social Warfare adds floating or inline share buttons to your posts/pages. Users can click to share content on Facebook, Twitter, LinkedIn, WhatsApp, Pinterest etc. It also allows customization of share text, images, and tracks share counts per platform.</p>
+            </div>
+            <div class="viva-q-card">
+                <span class="q-label">Q10</span> <b class="text-sm">What is a Permalink and why does it matter for SEO?</b>
+                <p class="text-xs text-slate-700 mt-1">A Permalink is the permanent URL of a WordPress post/page (e.g., site.com/best-seo-tips). For SEO, it should be descriptive and contain the target keyword — NOT the default "?p=123" format. Go to Settings → Permalinks → Select "Post Name" for SEO-friendly URLs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         TOP 80 VIVA QUESTIONS SECTION
+    =========================================== -->
+    <section id="sec11" class="topic-card bg-slate-900 text-white border-l-0 border-t-8 border-yellow-400 mt-12 shadow-2xl break-inside-avoid" style="print-color-adjust: exact; -webkit-print-color-adjust: exact;">
+        <h2 class="text-4xl handwritten font-bold text-yellow-400 text-center mb-6">🎯 TOP 80 MOST IMPORTANT VIVA QUESTIONS</h2>
+        <p class="text-center text-xs text-slate-300 mb-6 border-b border-slate-700 pb-3">Short, 2-line direct answers exactly how the external examiner expects to hear them.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+            
+            <!-- Basics & 7Ps (1-20) -->
+            <div class="col-span-full"><h3 class="text-xl font-bold text-cyan-400 border-b border-gray-700 pb-1 mt-2">📌 Basics, SEO & 7Ps</h3></div>
+            
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">1. What is Digital Marketing?</b> <span class="text-slate-300">Promoting products using digital channels like internet, social media, and search engines.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">2. Difference between Traditional and Digital?</b> <span class="text-slate-300">Digital is measurable, targetable, and interactive. Traditional (TV/Print) is broad and hard to track.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">3. What is SEO?</b> <span class="text-slate-300">Search Engine Optimization. Improving website structure to rank higher organically on Google.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">4. SEO vs SEM?</b> <span class="text-slate-300">SEO is organic/free. SEM (Search Engine Marketing) involves paid ads to appear at the top.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">5. On-page vs Off-page SEO?</b> <span class="text-slate-300">On-page is fixing website content (tags, keywords). Off-page is getting backlinks from other sites.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">6. Name the 7 P's of marketing.</b> <span class="text-slate-300">Product, Price, Place, Promotion, People, Process, Physical Evidence.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">7. What is 'Physical Evidence' in 7Ps?</b> <span class="text-slate-300">The tangible proof of a service, like a website's UI, customer reviews, or packaging.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">8. What is Content Marketing?</b> <span class="text-slate-300">Creating valuable free content (blogs, videos) to attract and convert a specific audience.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">9. What is a Keyword?</b> <span class="text-slate-300">A specific word or phrase users type into search engines to find information.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">10. Short-tail vs Long-tail keyword?</b> <span class="text-slate-300">Short: "Shoes" (High traffic, high competition). Long: "Red running shoes for men" (High conversion).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">11. What is an SERP?</b> <span class="text-slate-300">Search Engine Results Page. The page you see after Googling something.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">12. What is SMM?</b> <span class="text-slate-300">Social Media Marketing. Using FB, Insta, Twitter to build brand awareness.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">13. Organic vs Paid Traffic?</b> <span class="text-slate-300">Organic comes from unpaid search results. Paid comes from clicking sponsored ads.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">14. What is a Backlink?</b> <span class="text-slate-300">A link from another website pointing to your website. Acts like a "vote of confidence".</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">15. What is a Meta Description?</b> <span class="text-slate-300">The short 160-character summary under the blue link in Google search results.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">16. What is Affiliate Marketing?</b> <span class="text-slate-300">Paying commission to external websites/people for generating sales via their referral links.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">17. What is Influencer Marketing?</b> <span class="text-slate-300">Partnering with popular social media creators to promote your product to their audience.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">18. What is a Call to Action (CTA)?</b> <span class="text-slate-300">A prompt telling the user what to do next, like "Buy Now" or "Subscribe".</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">19. What is Viral Marketing?</b> <span class="text-slate-300">Content designed to be shared rapidly by users across networks, acting like a virus.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">20. What is Inbound Marketing?</b> <span class="text-slate-300">Pulling customers in with valuable content, rather than pushing ads at them (Outbound).</span></div>
+
+            <!-- Analytics & KPIs (21-40) -->
+            <div class="col-span-full"><h3 class="text-xl font-bold text-green-400 border-b border-gray-700 pb-1 mt-4">📌 Analytics, KPIs & Google Analytics</h3></div>
+            
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">21. What is KPI?</b> <span class="text-slate-300">Key Performance Indicator. A measurable value showing how effectively a company achieves goals.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">22. What is CTR?</b> <span class="text-slate-300">Click Through Rate. Formula: (Clicks / Impressions) * 100.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">23. Impressions vs Reach?</b> <span class="text-slate-300">Reach = Unique people. Impressions = Total times viewed (1 person can generate 5 impressions).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">24. What is Bounce Rate?</b> <span class="text-slate-300">Percentage of visitors who land on a webpage and leave without interacting or visiting another page.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">25. What is Conversion Rate?</b> <span class="text-slate-300">Percentage of users who take a desired action (e.g., buying a product) out of total visitors.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">26. What is ROI?</b> <span class="text-slate-300">Return on Investment. (Profit - Cost) / Cost. Shows if the marketing campaign was profitable.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">27. What is Google Analytics?</b> <span class="text-slate-300">A free web analytics service by Google that tracks and reports website traffic and user behavior.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">28. What is a Session in GA?</b> <span class="text-slate-300">A group of user interactions on your website taking place within a given timeframe (usually 30 mins).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">29. What is a Landing Page?</b> <span class="text-slate-300">The specific webpage a user "lands" on immediately after clicking an ad or search link.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">30. What is Event Tracking?</b> <span class="text-slate-300">Tracking specific actions on a page, like clicking a play button or downloading a PDF.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">31. What is Social Listening?</b> <span class="text-slate-300">Monitoring social media channels for mentions of your brand, competitors, and industry keywords.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">32. What is A/B Testing?</b> <span class="text-slate-300">Testing two versions of an ad or webpage (A and B) to see which performs better.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">33. What is CPA/CAC?</b> <span class="text-slate-300">Cost Per Acquisition / Cost to Acquire a Customer. Total ad spend divided by new customers.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">34. What is Engagement Rate?</b> <span class="text-slate-300">(Total interactions like likes/comments) divided by (Total followers or reach).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">35. What is a Dashboard?</b> <span class="text-slate-300">A visual UI showing real-time KPIs and metrics in graphs and charts in one place.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">36. CPC vs CPM?</b> <span class="text-slate-300">Cost Per Click (pay when clicked). Cost Per Mille (pay per 1,000 impressions).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">37. Direct vs Referral Traffic?</b> <span class="text-slate-300">Direct = typed your URL. Referral = clicked a link from another website to reach yours.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">38. What is a Pixel/Tag?</b> <span class="text-slate-300">A piece of code placed on a website to track user behavior and conversions (e.g., FB Pixel).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">39. What is Retargeting/Remarketing?</b> <span class="text-slate-300">Showing ads to users who previously visited your website but didn't buy anything.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">40. What is a Funnel?</b> <span class="text-slate-300">The customer journey: Awareness -> Interest -> Desire -> Action (AIDA).</span></div>
+
+            <!-- Tools: WP, Canva, Mailchimp, Hootsuite (41-60) -->
+            <div class="col-span-full"><h3 class="text-xl font-bold text-purple-400 border-b border-gray-700 pb-1 mt-4">📌 Tools: WP, Canva, Mailchimp, Hootsuite</h3></div>
+
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">41. What is WordPress?</b> <span class="text-slate-300">A free Content Management System (CMS) used to build and manage websites without coding.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">42. What is a WP Theme?</b> <span class="text-slate-300">A collection of templates/stylesheets that define the appearance and layout of a WP site.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">43. What is a WP Plugin?</b> <span class="text-slate-300">A piece of software containing a group of functions added to WP to extend functionality (e.g., WooCommerce).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">44. Difference between Post and Page in WP?</b> <span class="text-slate-300">Posts are timely blog entries. Pages are static content (e.g., About Us, Contact).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">45. What is Elementor?</b> <span class="text-slate-300">A highly popular drag-and-drop page builder plugin for WordPress.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">46. What is Canva used for?</b> <span class="text-slate-300">An online graphic design tool to easily create social media graphics, presentations, and branding materials.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">47. What is Canva Brand Kit?</b> <span class="text-slate-300">A feature to save brand logos, specific hex colors, and typography for consistent design.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">48. Ideal Instagram Post size in Canva?</b> <span class="text-slate-300">1080 x 1080 pixels (Square).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">49. What is Mailchimp?</b> <span class="text-slate-300">An email marketing and automation platform used to send bulk newsletters and manage subscribers.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">50. What is an Email Campaign?</b> <span class="text-slate-300">A coordinated set of individual email messages deployed across a specific period with a specific goal.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">51. What is Audience Segmentation?</b> <span class="text-slate-300">Dividing an email list into smaller groups based on criteria (age, past purchases) for targeted emails.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">52. What is Open Rate in Mailchimp?</b> <span class="text-slate-300">Percentage of people who opened the email out of total delivered emails.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">53. What is Hootsuite?</b> <span class="text-slate-300">A social media management tool to schedule posts, monitor engagement, and view analytics across multiple platforms.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">54. Why schedule posts using Hootsuite?</b> <span class="text-slate-300">To maintain consistency, post at optimal times for global audiences, and save daily manual effort.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">55. What is a Stream in Hootsuite?</b> <span class="text-slate-300">A live feed monitoring specific hashtags, keywords, or accounts for social listening.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">56. What is Google Ads?</b> <span class="text-slate-300">Google's Pay-Per-Click (PPC) advertising platform to show ads on search results or YouTube.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">57. Difference between Search Ads and Display Ads?</b> <span class="text-slate-300">Search ads are text-based on Google results. Display ads are image/banner ads on third-party websites.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">58. What is Quality Score in Google Ads?</b> <span class="text-slate-300">Google's rating of the quality/relevance of both your keywords and PPC ads.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">59. What is a Domain Name?</b> <span class="text-slate-300">The human-readable address of a website (e.g., google.com).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">60. What is Web Hosting?</b> <span class="text-slate-300">A service providing server space to store your WordPress website files so it's accessible online.</span></div>
+
+            <!-- Practical Scenarios (61-80) -->
+            <div class="col-span-full"><h3 class="text-xl font-bold text-pink-400 border-b border-gray-700 pb-1 mt-4">📌 Practical Scenarios & Execution</h3></div>
+
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">61. How to reduce Bounce Rate?</b> <span class="text-slate-300">Improve page load speed, make UI mobile-friendly, and add clear Call to Actions.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">62. Why use a Content Calendar?</b> <span class="text-slate-300">To plan content topics in advance, ensure consistent posting, and align with seasonal events/holidays.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">63. How do you find keywords for a blog?</b> <span class="text-slate-300">Using tools like Google Keyword Planner, checking search volume and keyword difficulty.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">64. What is a good Open Rate for emails?</b> <span class="text-slate-300">Depends on industry, but typically around 15% to 25%.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">65. How do you improve Email Open Rates?</b> <span class="text-slate-300">Write catchy subject lines, segment audiences, and avoid spam trigger words.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">66. What metric indicates a successful ad?</b> <span class="text-slate-300">A high Conversion Rate and low Cost Per Acquisition (CPA).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">67. Why use Alt Text in WordPress images?</b> <span class="text-slate-300">For SEO (Google reads it) and for visually impaired users using screen readers.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">68. Best way to start a Social Media Campaign?</b> <span class="text-slate-300">Define the goal first (Awareness, Leads, Sales), then define the target audience.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">69. How does Hootsuite fetch social data?</b> <span class="text-slate-300">Through official API integrations provided by Facebook, Twitter, LinkedIn, etc.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">70. How do you integrate Google Analytics into WordPress?</b> <span class="text-slate-300">Copy the GA Tracking ID/Tag and paste it into the Header using a plugin like Site Kit.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">71. What is a Permalink?</b> <span class="text-slate-300">The full, permanent URL of a specific WordPress post or page (e.g., site.com/about-us).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">72. What are UTM Parameters?</b> <span class="text-slate-300">Tags added to URL links to track where traffic originated (e.g., utm_source=facebook).</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">73. Why is 'Mobile-First' important?</b> <span class="text-slate-300">Because >60% of web traffic comes from phones. Google ranks mobile-optimized sites higher.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">74. Difference between B2B and B2C marketing?</b> <span class="text-slate-300">B2B (Business to Business) relies heavily on LinkedIn/Email. B2C (Business to Consumer) uses Insta/FB.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">75. What is an Unsubscribe Rate?</b> <span class="text-slate-300">The percentage of users who opt-out of your Mailchimp email list after receiving a campaign.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">76. How do you measure Influencer success?</b> <span class="text-slate-300">By tracking the number of sales using their unique Promo Code or Affiliate Link.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">77. What is a Widget in WordPress?</b> <span class="text-slate-300">A block that performs a specific function (like search bar or recent posts) added to sidebars/footers.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">78. Purpose of a 'Lead Magnet'?</b> <span class="text-slate-300">Offering a free item (eBook/webinar) in exchange for the user's email address.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">79. Why analyze 'Traffic Sources' in GA?</b> <span class="text-slate-300">To know if marketing budget should be spent on Social, Organic Search, or Paid Ads.</span></div>
+            <div class="mb-1 bg-slate-800 border border-slate-700 p-1.5 px-3 rounded"><b class="text-yellow-300">80. What makes a good Canva design?</b> <span class="text-slate-300">High contrast, readable typography, brand color consistency, and avoiding clutter (whitespace).</span></div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         COMMON MISTAKES SECTION
+    =========================================== -->
+    <section id="sec12" class="topic-card bg-red-50 border-l-8 border-red-600 mt-8 break-inside-avoid">
+        <h2 class="text-3xl font-bold text-red-700 mb-4 flex items-center"><span class="text-4xl mr-2">⚠️</span> FATAL VIVA MISTAKES TO AVOID</h2>
+        <ul class="space-y-3 text-red-800 font-semibold text-sm">
+            <li class="flex items-start">
+                <span class="text-xl mr-2">❌</span> 
+                <div><b>Confusing SEO and SEM:</b> Never say "SEO involves paying Google". SEO is strictly organic (free). SEM involves PPC (paying money).</div>
+            </li>
+            <li class="flex items-start">
+                <span class="text-xl mr-2">❌</span> 
+                <div><b>Impressions vs Reach:</b> Students often mix these up. Remember: If 1 person views your ad 5 times, Reach = 1, Impressions = 5. Reach is always lower or equal to impressions.</div>
+            </li>
+            <li class="flex items-start">
+                <span class="text-xl mr-2">❌</span> 
+                <div><b>Wrong definition of Bounce Rate:</b> Don't say "how fast a user leaves". It is strictly about leaving <i>without viewing a second page or triggering an event</i>.</div>
+            </li>
+            <li class="flex items-start">
+                <span class="text-xl mr-2">❌</span> 
+                <div><b>Confusing CTR and Conversion Rate:</b> CTR is clicking the ad to visit the site. Conversion Rate is actually buying the product after visiting.</div>
+            </li>
+            <li class="flex items-start">
+                <span class="text-xl mr-2">❌</span> 
+                <div><b>WordPress Themes vs Plugins:</b> Themes change the LOOK (UI). Plugins change the FUNCTIONALITY (Backend features).</div>
+            </li>
+            <li class="flex items-start">
+                <span class="text-xl mr-2">❌</span> 
+                <div><b>Bounce Rate vs Exit Rate:</b> Bounce = left from the FIRST page (no interaction). Exit = left from any page (could be after browsing). Every bounce is an exit, but not every exit is a bounce.</div>
+            </li>
+            <li class="flex items-start">
+                <span class="text-xl mr-2">❌</span> 
+                <div><b>Saying SEMrush is only for SEO:</b> SEMrush is an all-in-one tool — it does SEO, PPC research, content marketing, social media tracking, and competitor analysis. Don't limit your answer.</div>
+            </li>
+            <li class="flex items-start">
+                <span class="text-xl mr-2">❌</span> 
+                <div><b>Confusing Section, Column, Widget in Elementor:</b> Section is the ROW (full-width), Column divides the row horizontally, Widget is the CONTENT (heading, button). Remember: Section > Column > Widget.</div>
+            </li>
+        </ul>
+    </section>
+
+    <!-- ==========================================
+         ONE NIGHT BEFORE REVISION SECTION
+    =========================================== -->
+    <section class="topic-card border-l-8 border-indigo-600 mt-8 break-inside-avoid bg-indigo-50">
+        <h2 class="text-3xl handwritten font-bold text-indigo-800 mb-4 flex items-center justify-center border-b border-indigo-200 pb-2">🔥 ONE NIGHT BEFORE VIVA QUICK REVISION</h2>
+        
+        <!-- Viva Prep Image -->
+        <div class="max-w-md mx-auto mb-4">
+            <img src="assets/images/viva-preparation.png" alt="Viva Preparation Tips" class="section-image" style="border-color:#c7d2fe;">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Left Column: Tool Summaries -->
+            <div>
+                <h3 class="font-bold text-indigo-900 border-b border-indigo-200 pb-1 mb-2">📌 Core Tool Purpose Matches</h3>
+                <ul class="list-disc pl-5 space-y-2 text-sm text-indigo-900 font-semibold">
+                    <li><b>WordPress</b> &rarr; Website CMS & Blogging.</li>
+                    <li><b>Google Analytics</b> &rarr; Tracking website traffic & user behavior.</li>
+                    <li><b>Mailchimp</b> &rarr; Email campaigns & audience segmentation.</li>
+                    <li><b>Hootsuite</b> &rarr; Social media scheduling & brand listening.</li>
+                    <li><b>Canva</b> &rarr; Graphic design & brand kits.</li>
+                    <li><b>Google Ads</b> &rarr; Paid Search (SEM) & Display PPC.</li>
+                    <li><b>SEMrush</b> &rarr; Keyword research, competitor analysis & site audit.</li>
+                    <li><b>Heepify</b> &rarr; Influencer discovery & authenticity check.</li>
+                    <li><b>Local WP</b> &rarr; Local WordPress development environment.</li>
+                    <li><b>Elementor</b> &rarr; Drag-and-drop WordPress page builder.</li>
+                </ul>
+            </div>
+            
+            <!-- Right Column: Formulas / Golden Rules -->
+            <div>
+                <h3 class="font-bold text-indigo-900 border-b border-indigo-200 pb-1 mb-2">📌 Formulas to Memorize</h3>
+                <ol class="list-decimal pl-5 space-y-2 text-sm text-indigo-900 font-bold font-mono">
+                    <li>CTR = (Clicks / Impressions) × 100</li>
+                    <li>Conv. Rate = (Conversions / Visitors) × 100</li>
+                    <li>Engagement Rate = (Engagements / Followers) × 100</li>
+                    <li>ROI = [(Profit - Cost) / Cost] × 100</li>
+                    <li>CPA = Total Ad Spend / New Customers</li>
+                    <li>Bounce Rate = (Single-Page Sessions / Total Sessions) × 100</li>
+                </ol>
+                <div class="bg-indigo-100 p-2 mt-3 rounded text-sm text-indigo-800 border border-indigo-200">
+                    <b>💡 Golden Viva Rule:</b> Always tie your answers back to data. "We do this to track metrics, improve CTR, and boost overall ROI."
+                </div>
+                <div class="bg-green-100 p-2 mt-3 rounded text-sm text-green-800 border border-green-200">
+                    <b>🎯 Confidence Tip:</b> When the examiner asks "How did you do it?", start with the tool name, then explain the steps. "I used SEMrush to do keyword research by..." This shows practical knowledge.
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Size Reference -->
+        <div class="mt-6 bg-yellow-50 p-3 rounded-lg border border-yellow-300">
+            <h4 class="font-bold text-sm text-yellow-900 border-b border-yellow-300 pb-1 mb-2">📐 Quick Design Sizes for Viva</h4>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs font-semibold">
+                <div class="bg-white p-2 rounded border text-center">Instagram Post<br><b class="text-blue-600">1080 × 1080</b></div>
+                <div class="bg-white p-2 rounded border text-center">YouTube Thumbnail<br><b class="text-red-600">1280 × 720</b></div>
+                <div class="bg-white p-2 rounded border text-center">YouTube Banner<br><b class="text-green-600">2560 × 1440</b></div>
+                <div class="bg-white p-2 rounded border text-center">FB Cover Photo<br><b class="text-purple-600">820 × 312</b></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="text-center mt-12 pb-8 text-gray-500 font-bold break-inside-avoid">
+        <p class="handwritten text-2xl">Prepared by Rohit Deore</p>
+        <p class="text-xs uppercase tracking-widest mt-1">Best of luck for your practical viva!</p>
+    </footer>
+
+</body>
+</html>
